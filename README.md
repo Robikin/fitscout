@@ -44,14 +44,13 @@ The fit-profile form and sample catalogue are usable immediately. The AI Connect
 
 ## Configure TensorPass AI Connect
 
-1. Sign in and create a site key at [TensorPass — Your sites](https://plan.tensorpass.app/sites).
-2. For local testing, create a key for `localhost` (TensorPass documents that a site key works on `http://localhost` and `http://127.0.0.1` at any port).
-3. In `index.html`, replace `YOUR_TENSORPASS_SITE_KEY` in the AI Connect script's `data-site-key` attribute with your key.
-4. Serve the page from `localhost` rather than opening it as a `file://` URL.
-5. Install / open AI Wallet in a supported browser and connect an AI account, or use the sign-in option made available by TensorPass.
-6. Open the page in its own tab and test the AI chat.
+1. Register your public site domain in [TensorPass — Your sites](https://plan.tensorpass.app/sites).
+2. Create a site key for that domain.
+3. Put the public key in the AI Connect script's `data-site-key` attribute in `index.html`.
+4. Deploy the page to the registered domain and open it in a browser.
+5. Test the AI chat using a TensorPass-supported session or access method.
 
-The site key is public by design. Do not put private API keys or passwords in the browser code.
+This repository's deployed demo uses the public domain `robikin.github.io`. The site key is public by design and is embedded in the page. Do not put private API keys, passwords or other secrets in browser code. AI availability and free usage limits are controlled by TensorPass.
 
 ## Try these prompts
 
@@ -81,4 +80,4 @@ The site key is public by design. Do not put private API keys or passwords in th
 
 ## Project status
 
-Portfolio prototype. The AI Connect component and documented custom-tools interface are included; live AI testing requires the applicant's own TensorPass site key and a connected AI account.
+Portfolio prototype. The AI Connect component, deployed site key and documented custom-tools interface are included. Live AI availability depends on TensorPass session eligibility and usage limits.
