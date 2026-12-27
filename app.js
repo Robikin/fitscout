@@ -1,10 +1,10 @@
 const PRODUCTS = [
-  {id:"shoe-northline",name:"Northline Everyday Walker",category:"Footwear",use:"walking",price:74,currency:"USD",width:"wide",sizes:["EU 40","EU 41","EU 42","EU 43","EU 44","EU 45"],features:["wide toe box","cushioned","everyday comfort"],description:"A daily walking shoe with a roomy toe box and cushioned midsole. Sample listing only."},
-  {id:"shoe-strideflex",name:"StrideFlex Road 2",category:"Footwear",use:"running",price:92,currency:"USD",width:"standard",sizes:["EU 40","EU 41","EU 42","EU 43","EU 44"],features:["lightweight","neutral running","breathable"],description:"A lightweight neutral road-running shoe in standard width. Sample listing only."},
-  {id:"shirt-oxford",name:"Form & Field Oxford",category:"Clothing",use:"shirt",price:48,currency:"USD",chart:{S:{chest:96,waist:88},M:{chest:102,waist:94},L:{chest:108,waist:100},XL:{chest:116,waist:108},XXL:{chest:124,waist:116}},features:["cotton","relaxed fit","button-down"],description:"A cotton Oxford shirt. Chart values are garment measurements in centimetres, not body measurements."},
-  {id:"pants-chino",name:"Daily Utility Chino",category:"Clothing",use:"trousers",price:56,currency:"USD",sizes:["W30 L30","W32 L30","W34 L32","W36 L32"],features:["cotton blend","straight leg","belt loops"],description:"Trousers labelled by waist and inseam in inches."},
-  {id:"ring-arc",name:"Arc Minimal Band",category:"Accessories",use:"ring",price:32,currency:"USD",sizes:["US 6","US 7","US 8","US 9","US 10","US 11"],features:["stainless steel","minimal","inner circumference chart"],description:"Ring sizes use US labels; ask for the inner circumference in millimetres to verify."},
-  {id:"bag-transit",name:"Transit Day Pack",category:"Accessories",use:"bag",price:65,currency:"USD",sizes:["18 L"],features:["commuter","lightweight","water-resistant"],description:"A compact 18-litre everyday backpack. Sample listing only."}
+  {id:"shoe-northline",name:"Northline Everyday Walker",category:"Footwear",use:"walking",price:74,currency:"USD",width:"wide",sizes:["EU 40","EU 41","EU 42","EU 43","EU 44","EU 45"],features:["wide toe box","cushioned","everyday comfort"],description:"A daily walking shoe with a roomy toe box and cushioned midsole. Sample listing only.",offers:[{seller:"Demo Store A",price:74,currency:"USD",url:"https://example.com/fitscout-demo/northline-a"},{seller:"Demo Store B",price:69,currency:"USD",url:"https://example.com/fitscout-demo/northline-b"},{seller:"Demo Store C",price:79,currency:"USD",url:"https://example.com/fitscout-demo/northline-c"}]},
+  {id:"shoe-strideflex",name:"StrideFlex Road 2",category:"Footwear",use:"running",price:92,currency:"USD",width:"standard",sizes:["EU 40","EU 41","EU 42","EU 43","EU 44"],features:["lightweight","neutral running","breathable"],description:"A lightweight neutral road-running shoe in standard width. Sample listing only.",offers:[{seller:"Demo Store A",price:92,currency:"USD",url:"https://example.com/fitscout-demo/strideflex-a"},{seller:"Demo Store B",price:88,currency:"USD",url:"https://example.com/fitscout-demo/strideflex-b"}]},
+  {id:"shirt-oxford",name:"Form & Field Oxford",category:"Clothing",use:"shirt",price:48,currency:"USD",offers:[{seller:"Demo Store A",price:48,currency:"USD",url:"https://example.com/fitscout-demo/oxford-a"},{seller:"Demo Store B",price:44,currency:"USD",url:"https://example.com/fitscout-demo/oxford-b"}],chart:{S:{chest:96,waist:88},M:{chest:102,waist:94},L:{chest:108,waist:100},XL:{chest:116,waist:108},XXL:{chest:124,waist:116}},features:["cotton","relaxed fit","button-down"],description:"A cotton Oxford shirt. Chart values are garment measurements in centimetres, not body measurements."},
+  {id:"pants-chino",name:"Daily Utility Chino",category:"Clothing",use:"trousers",price:56,currency:"USD",offers:[{seller:"Demo Store A",price:56,currency:"USD",url:"https://example.com/fitscout-demo/chino-a"},{seller:"Demo Store B",price:52,currency:"USD",url:"https://example.com/fitscout-demo/chino-b"}],sizes:["W30 L30","W32 L30","W34 L32","W36 L32"],features:["cotton blend","straight leg","belt loops"],description:"Trousers labelled by waist and inseam in inches."},
+  {id:"ring-arc",name:"Arc Minimal Band",category:"Accessories",use:"ring",price:32,currency:"USD",offers:[{seller:"Demo Store A",price:32,currency:"USD",url:"https://example.com/fitscout-demo/ring-a"},{seller:"Demo Store B",price:29,currency:"USD",url:"https://example.com/fitscout-demo/ring-b"}],sizes:["US 6","US 7","US 8","US 9","US 10","US 11"],features:["stainless steel","minimal","inner circumference chart"],description:"Ring sizes use US labels; ask for the inner circumference in millimetres to verify."},
+  {id:"bag-transit",name:"Transit Day Pack",category:"Accessories",use:"bag",price:65,currency:"USD",offers:[{seller:"Demo Store A",price:65,currency:"USD",url:"https://example.com/fitscout-demo/bag-a"},{seller:"Demo Store B",price:61,currency:"USD",url:"https://example.com/fitscout-demo/bag-b"}],sizes:["18 L"],features:["commuter","lightweight","water-resistant"],description:"A compact 18-litre everyday backpack. Sample listing only."}
 ];
 
 const SIZE_MAP = {
@@ -87,7 +87,32 @@ function searchProducts({query="",category="",maxPrice=null,requiredFeatures=[]}
       (!category || p.category.toLowerCase() === String(category).toLowerCase()) &&
       (maxPrice === null || maxPrice === undefined || p.price <= Number(maxPrice)) &&
       features.every(f => text.includes(f));
-  }).map(p => ({...p}));
+  }).map(p => ({...p,offers:rankOffers(p.offers || []),bestOffer:rankOffers(p.offers || [])[0] || null,priceDataMode:"SIMULATED_DEMO"}));
+}
+
+function rankOffers(offers) {
+  return [...offers].sort((a,b)=>Number(a.price)-Number(b.price));
+}
+
+async function compareProductPrices({productId="",productName=""}={}) {
+  const product = PRODUCTS.find(p => (productId && p.id === productId) || (productName && p.name.toLowerCase() === String(productName).toLowerCase()));
+  if (!product) return {error:"Product not found. Search the catalogue first and use the exact product ID or name returned."};
+  const demoOffers = rankOffers(product.offers || []).map(offer=>({...offer,source:"SIMULATED DEMO DATA",isLive:false}));
+  let live = {connected:false,offers:[],note:"No live price provider is configured. These are simulated sample offers, not purchasable listings."};
+  const endpoint = window.FITSCOUT_PRICE_API_URL;
+  if (endpoint) {
+    try {
+      const base = String(endpoint).replace(/\/$/,"");
+      const response = await fetch(`${base}/offers?productId=${encodeURIComponent(product.id)}`,{headers:{Accept:"application/json"}});
+      if (!response.ok) throw new Error(`Price service returned ${response.status}`);
+      const payload = await response.json();
+      const offers = Array.isArray(payload.offers) ? payload.offers : [];
+      live = {connected:true,offers:rankOffers(offers.filter(o=>Number.isFinite(Number(o.price)) && o.url && o.seller).map(o=>({...o,price:Number(o.price),isLive:true,source:o.source || "LIVE PROVIDER"}))),note:"Live provider results. Verify seller, exact variant, shipping, taxes and availability before purchase."};
+    } catch (error) {
+      live = {connected:false,offers:[],note:`Live price service could not be reached (${error.message}). Showing simulated offers instead.`};
+    }
+  }
+  return {product:{id:product.id,name:product.name},livePriceSearch:live.connected,liveOffers:live.offers,demoOffers,bestDemoOffer:demoOffers[0] || null,disclaimer:live.note};
 }
 
 function recommendSizeForShirt(chestCm, waistCm, fitPreference="regular") {
@@ -128,7 +153,8 @@ function createSellerMessage({productName,question="",targetPrice=null,context="
 const tools = {
   async listTools() {
     return [
-      {name:"search_products",description:"Search the FitScout demonstration product catalogue by natural-language keywords, category, price ceiling and features. Always use this before recommending sample products.",inputSchema:{type:"object",properties:{query:{type:"string",description:"Keywords such as wide walking shoes, Oxford shirt, ring or backpack."},category:{type:"string",description:"Optional category: Footwear, Clothing or Accessories."},maxPrice:{type:"number",description:"Maximum price in USD."},requiredFeatures:{type:"array",items:{type:"string"},description:"Features every result must contain, such as wide toe box."}}}},
+      {name:"search_products",description:"Search the FitScout demonstration product catalogue by natural-language keywords, category, price ceiling and features. Results include simulated seller offers; never describe these as live prices.",inputSchema:{type:"object",properties:{query:{type:"string",description:"Keywords such as wide walking shoes, Oxford shirt, ring or backpack."},category:{type:"string",description:"Optional category: Footwear, Clothing or Accessories."},maxPrice:{type:"number",description:"Maximum price in USD."},requiredFeatures:{type:"array",items:{type:"string"},description:"Features every result must contain, such as wide toe box."}}}},
+      {name:"compare_product_prices",description:"Compare seller offers for a product returned by search_products, sorting by lowest price and returning offer URLs. Label sample offers as simulated. If a live price API is configured, report those separately and never mix them with demo offers.",inputSchema:{type:"object",properties:{productId:{type:"string"},productName:{type:"string"}}}},
       {name:"get_fit_profile",description:"Read the current visitor's saved fit profile from this browser. Use it to personalize sizing and product recommendations. If no profile exists, ask only for essential missing measurements.",inputSchema:{type:"object",properties:{},additionalProperties:false}},
       {name:"convert_shoe_size",description:"Translate an adult shoe size between EU, US men's, US women's, UK and approximate Japanese/CM sizing. Explain that brand charts vary.",inputSchema:{type:"object",properties:{size:{type:"string",description:"Size value, e.g. 43."},fromSystem:{type:"string",description:"EU, US_M, US_W, UK or JP."}},required:["size","fromSystem"]}},
       {name:"recommend_shirt_size",description:"Recommend a size from the sample shirt chart using body chest and optional waist measurements in cm plus fit preference. The chart contains garment measurements.",inputSchema:{type:"object",properties:{chestCm:{type:"number"},waistCm:{type:"number"},fitPreference:{type:"string",enum:["slim","regular","relaxed","oversized"]}},required:["chestCm"]}},
@@ -138,6 +164,7 @@ const tools = {
   async callTool(name,args={}) {
     let result;
     if (name === "search_products") result = searchProducts(args);
+    else if (name === "compare_product_prices") result = await compareProductPrices(args);
     else if (name === "get_fit_profile") result = profileSummary();
     else if (name === "convert_shoe_size") result = convertShoeSize(args.size,args.fromSystem);
     else if (name === "recommend_shirt_size") result = recommendSizeForShirt(args.chestCm,args.waistCm,args.fitPreference);
