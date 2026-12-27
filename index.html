@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A cross-store shopping assistant with a portable fit profile, international size translation and product matching.">
+  <meta name="theme-color" content="#111827">
+  <title>FitScout — Shop by what fits you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!--
+    TensorPass AI Connect:
+    1. Create a site key at https://plan.tensorpass.app/sites
+    2. Replace YOUR_TENSORPASS_SITE_KEY below with the key for localhost / your deployed domain.
+    The AI Connect component is initialized in app.js with documented custom tools.
+  -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    data-site-key="YOUR_TENSORPASS_SITE_KEY"
+    defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> YOUR PERSONAL SHOPPING COMPANION <span class="announcement-right">DEMO CATALOGUE · SAMPLE DATA</span></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="FitScout home"><span class="brand-icon">f.</span><span>fitscout</span></a>
+    <nav><a href="#how">How it works</a><a href="#profile">My fit profile</a><a href="#discover">Discover</a></nav>
+    <a class="header-link" href="#assistant">Meet your assistant <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SHOPPING, PERSONALIZED</div>
+        <h1>Stop searching.<br><em>Start finding.</em></h1>
+        <p class="hero-sub">Tell your assistant what you need. FitScout searches the catalogue, understands your fit and translates sizes across the world.</p>
+        <div class="hero-buttons">
+          <a class="button button-dark" href="#assistant">Ask FitScout <span>↗</span></a>
+          <a class="button button-quiet" href="#profile">Set up my fit profile <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>F</span><span>EU</span><span>US</span></div><span>One profile. Different stores. Better-fitting finds.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="floating-note note-top"><span class="note-icon">↔</span><span><b>EU 43 → US 9.5–10</b><small>Approximate conversion</small></span></div>
+        <div class="shoe-art">
+          <div class="shoe-shadow"></div>
+          <div class="shoe-sole"></div>
+          <div class="shoe-body"><div class="shoe-panel"></div><div class="shoe-stripe"></div><div class="lace lace1"></div><div class="lace lace2"></div><div class="lace lace3"></div><div class="shoe-heel"></div></div>
+          <div class="shoe-caption">YOUR FIT, NOT JUST YOUR SIZE</div>
+        </div>
+        <div class="floating-note note-bottom"><span class="match-icon">✓</span><span><b>Fit match found</b><small>Based on your saved profile</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><b>01</b><span>Tell it what you need</span></div><div><b>02</b><span>It checks the details</span></div><div><b>03</b><span>You choose with confidence</span></div>
+    </section>
+
+    <section class="section assistant-section" id="assistant">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR AI SHOPPING COMPANION</div><h2>What are we <em>looking for?</em></h2></div>
+        <p>Ask in your own words. FitScout can search the sample catalogue, check sizing and compare products using its tools.</p>
+      </div>
+      <div class="assistant-shell">
+        <div class="assistant-top"><div class="assistant-brand"><span class="assistant-orb">✳</span><div><b>FitScout AI</b><small>Shopping assistant · AI Connect</small></div></div><span class="connection-pill"><i></i> AI Connect component</span></div>
+        <div class="assistant-content">
+          <div class="assistant-welcome">
+            <div class="welcome-spark">✳</div>
+            <h3>Hey there. What can I help you find?</h3>
+            <p>Try a request below, or ask your own question in the AI chat.</p>
+            <div class="prompt-chips">
+              <button class="prompt-chip" data-prompt="Find me comfortable wide-fit walking shoes under $100. My shoe size is EU 43.">Find wide-fit shoes under $100</button>
+              <button class="prompt-chip" data-prompt="I wear EU 43 shoes. What are the approximate US, UK and Japanese equivalents, and what should I verify?">Translate my shoe size</button>
+              <button class="prompt-chip" data-prompt="Compare the available sample shoes for someone with wide feet who prioritizes comfort and durability.">Compare shoes for wide feet</button>
+            </div>
+          </div>
+          <div class="chat-embed">
+            <aiconnect-chat id="fitscout-chat" variant="inline" credit
+              system="You are FitScout, a careful personal shopping assistant. You help people find products that fit their needs, translate international sizes, and compare product measurements. You MUST use the provided tools to search the sample catalogue or calculate a size conversion when the question calls for it. Never invent stock, measurements, seller responses, shipping terms or prices. The catalogue is sample demonstration data, not live Amazon or retailer inventory. International size conversions are approximate and vary by brand, model, country and gender sizing; clearly explain uncertainty and recommend checking the brand's own chart. Prefer actual garment/product measurements over generic size labels. Ask a short relevant follow-up only when essential information is missing. Seller messaging is a draft-only demonstration: do not claim to contact sellers or negotiate live. Never purchase anything. Present recommendations with reasons, caveats and a clear final shortlist."
+              suggestions='["Find shoes for wide feet under $100","Convert my EU shoe size to UK and US","Compare products using my fit profile"]'></aiconnect-chat>
+            <div class="key-note" id="keyNote"><b>Connect AI Connect:</b> add your TensorPass site key in <code>index.html</code> to enable the live AI experience. Without a key, the sample fit and search tools still work below.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section profile-section" id="profile">
+      <div class="section-heading">
+        <div><div class="eyebrow">UNIVERSAL FIT PROFILE</div><h2>Remember your fit.<br><em>Not every size chart.</em></h2></div>
+        <p>Your measurements and fit preferences stay in this browser for the demo. FitScout can use them when matching products and interpreting different sizing systems.</p>
+      </div>
+      <div class="profile-layout">
+        <div class="profile-card">
+          <div class="card-head"><div><span class="card-kicker">PERSONAL PROFILE</span><h3>Your measurements</h3></div><span class="private-label">◈ Stored locally</span></div>
+          <div class="form-grid">
+            <label>Display name <input id="profileName" type="text" placeholder="e.g. Alex"></label>
+            <label>Fit preference <select id="fitPreference"><option value="regular">Regular fit</option><option value="relaxed">Relaxed fit</option><option value="slim">Slim fit</option><option value="oversized">Oversized</option></select></label>
+            <label>Chest <div class="unit-input"><input id="chest" type="number" min="1" step="0.1" placeholder="104"><span>cm</span></div></label>
+            <label>Waist <div class="unit-input"><input id="waist" type="number" min="1" step="0.1" placeholder="90"><span>cm</span></div></label>
+            <label>Hip <div class="unit-input"><input id="hip" type="number" min="1" step="0.1" placeholder="100"><span>cm</span></div></label>
+            <label>Inseam <div class="unit-input"><input id="inseam" type="number" min="1" step="0.1" placeholder="80"><span>cm</span></div></label>
+            <label>Shoe size system <select id="shoeSystem"><option value="EU">EU</option><option value="US_M">US Men</option><option value="US_W">US Women</option><option value="UK">UK</option><option value="JP">Japan / CM</option></select></label>
+            <label>Shoe size <input id="shoeSize" type="text" placeholder="e.g. 43"></label>
+            <label>Foot width <select id="footWidth"><option value="unknown">Not sure</option><option value="narrow">Narrow</option><option value="standard">Standard</option><option value="wide">Wide</option><option value="extra-wide">Extra wide</option></select></label>
+            <label>Preferred shoe use <select id="shoeUse"><option value="everyday">Everyday</option><option value="walking">Walking</option><option value="running">Running</option><option value="formal">Formal</option><option value="outdoor">Outdoor</option></select></label>
+          </div>
+          <div class="profile-actions"><button class="button button-dark" id="saveProfile">Save my profile <span>✓</span></button><button class="text-button" id="clearProfile">Clear profile</button><span class="save-status" id="profileStatus">Not saved yet</span></div>
+          <p class="privacy-copy">Demo privacy note: profile fields are stored in this browser's localStorage only. This prototype does not send measurements to a server. Do not enter sensitive personal information.</p>
+        </div>
+        <div class="fit-side">
+          <div class="fit-info-card">
+            <span class="big-icon">↔</span><div class="card-kicker">SIZE TRANSLATOR</div><h3>One size.<br>Many systems.</h3><p>Convert between EU, US, UK and Japanese shoe sizing, with clear warnings that brand charts can differ.</p><div class="mini-convert"><span>EU</span><b>43</b><i>→</i><span>US M</span><b>9.5–10</b></div>
+          </div>
+          <div class="fit-info-card fit-info-dark">
+            <span class="big-icon">◎</span><div class="card-kicker">FIT INTELLIGENCE</div><h3>Measurements<br>over labels.</h3><p>When a product chart gives actual measurements, compare those with your profile instead of trusting a generic S, M or L.</p><a href="#discover" class="inline-link">See the sample catalogue ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section discovery-section" id="discover">
+      <div class="section-heading">
+        <div><div class="eyebrow">DEMO PRODUCT CATALOGUE</div><h2>Good finds, <em>less scrolling.</em></h2></div>
+        <p>These sample listings let you try the search and matching tools without connecting to a retailer or making real purchases.</p>
+      </div>
+      <div class="catalogue-toolbar"><div class="catalogue-count"><b>06</b> SAMPLE LISTINGS</div><div class="catalogue-hint">Use the AI assistant to search by budget, use case, size and fit.</div></div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card"><div class="product-art shoe-product"><span class="product-badge">WIDE OPTION</span><div class="mini-shoe"></div></div><div class="product-details"><div class="product-category">FOOTWEAR · WALKING</div><h3>Northline Everyday Walker</h3><p>Wide toe box · cushioned daily walking shoe</p><div class="product-foot"><b>$74.00</b><span>Sample listing</span></div></div></article>
+        <article class="product-card"><div class="product-art shoe-product alt-art"><span class="product-badge">LIGHTWEIGHT</span><div class="mini-shoe"></div></div><div class="product-details"><div class="product-category">FOOTWEAR · RUNNING</div><h3>StrideFlex Road 2</h3><p>Neutral running shoe · standard width</p><div class="product-foot"><b>$92.00</b><span>Sample listing</span></div></div></article>
+        <article class="product-card"><div class="product-art shirt-product"><span class="product-badge">RELAXED FIT</span><div class="shirt-shape"></div></div><div class="product-details"><div class="product-category">CLOTHING · SHIRT</div><h3>Form & Field Oxford</h3><p>Cotton shirt · relaxed cut · size chart included</p><div class="product-foot"><b>$48.00</b><span>Sample listing</span></div></div></article>
+        <article class="product-card"><div class="product-art pant-product"><span class="product-badge">MEASURED WAIST</span><div class="pants-shape"></div></div><div class="product-details"><div class="product-category">CLOTHING · TROUSERS</div><h3>Daily Utility Chino</h3><p>Waist and inseam listed in inches</p><div class="product-foot"><b>$56.00</b><span>Sample listing</span></div></div></article>
+        <article class="product-card"><div class="product-art ring-product"><span class="product-badge">SIZE CHART</span><div class="ring-shape"></div></div><div class="product-details"><div class="product-category">ACCESSORIES · RING</div><h3>Arc Minimal Band</h3><p>Ring sizes with inner circumference in mm</p><div class="product-foot"><b>$32.00</b><span>Sample listing</span></div></div></article>
+        <article class="product-card"><div class="product-art bag-product"><span class="product-badge">EVERYDAY</span><div class="bag-shape"></div></div><div class="product-details"><div class="product-category">ACCESSORIES · BAG</div><h3>Transit Day Pack</h3><p>Compact commuter backpack · 18 L</p><div class="product-foot"><b>$65.00</b><span>Sample listing</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="section workflow-section" id="how">
+      <div class="eyebrow">HOW FITSCOUT WORKS</div><h2>From “I need something”<br>to <em>“that's the one.”</em></h2>
+      <div class="workflow-grid">
+        <div class="workflow-item"><span>01</span><h3>Describe the need</h3><p>Tell the assistant what you're shopping for, your budget and the things that matter to you.</p></div>
+        <div class="workflow-item"><span>02</span><h3>Use your fit profile</h3><p>FitScout applies saved measurements, size preferences and fit notes without making you repeat them.</p></div>
+        <div class="workflow-item"><span>03</span><h3>Compare the details</h3><p>It searches sample listings, translates size systems and highlights unknowns or mismatches.</p></div>
+        <div class="workflow-item"><span>04</span><h3>Make the decision</h3><p>Review the shortlist, seller questions and final details. You stay in control of every purchase.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">f.</span><span>fitscout</span></a><span>Concept prototype · Built to demonstrate TensorPass AI Connect</span><span>Sample data only · No live retailer access</span></footer>
+</body>
+</html>
