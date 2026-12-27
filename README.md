@@ -24,7 +24,9 @@ The model runs through the visitor's AI account / AI Wallet flow provided by Ten
 3. **International shoe-size translation** — approximate EU, US men's, US women's, UK and Japanese/CM conversions, with explicit caveats.
 4. **Measurement-aware clothing sizing** — compare body measurements against the sample shirt's garment-measurement chart, with a simple ease allowance.
 5. **Seller-message drafts** — create a question or price-request draft for the shopper to review and send manually. No live seller messaging is performed.
-6. **Privacy-first demo profile** — measurements stay in the current browser; there is no profile backend.
+6. **Seller price comparison demo** — each sample product has multiple simulated seller offers, sorted from lowest to highest, with clearly marked example.com demonstration URLs. A dedicated `compare_product_prices` tool returns the lowest sample offer first.
+7. **Live price provider adapter** — the comparison tool can call a separately hosted backend when `window.FITSCOUT_PRICE_API_URL` is configured. The backend must return `{ offers: [{ seller, price, currency, url, source }] }`. Live offers are kept separate from simulated offers.
+8. **Privacy-first demo profile** — measurements stay in the current browser; there is no profile backend.
 
 ## Run locally
 
@@ -54,7 +56,7 @@ This repository's deployed demo uses the public domain `robikin.github.io`. The 
 
 ## Try these prompts
 
-- “Find wide-fit walking shoes under $80.”
+- “Find wide-fit walking shoes under $80 and compare seller prices. Show me the cheapest offer first.”
 - “I wear EU 43. What is the approximate UK, US men's and Japanese equivalent?”
 - “Use my fit profile to find the best shoe match.”
 - “My chest is 104 cm and I prefer a relaxed fit. What size does the sample shirt chart suggest?”
@@ -64,7 +66,8 @@ This repository's deployed demo uses the public domain `robikin.github.io`. The 
 
 | Tool | Purpose |
 |---|---|
-| `search_products` | Search fictional sample listings |
+| `search_products` | Search fictional sample listings and return simulated seller offers |
+| `compare_product_prices` | Sort sample seller offers by price; optionally retrieve live offers from a configured backend |
 | `get_fit_profile` | Read the saved local fit profile |
 | `convert_shoe_size` | Approximate international shoe conversion |
 | `recommend_shirt_size` | Match measurements to a sample garment chart |
